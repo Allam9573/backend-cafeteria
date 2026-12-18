@@ -8,4 +8,6 @@ import com.coffee.backend.models.Producto;
 
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
     public List<Producto> findByActivoTrue();
+
+    public List<Producto> findByCategoriaCategoriaId(Long id);
 }

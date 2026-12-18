@@ -18,6 +18,7 @@ public class ProductoResponse {
         this.stock = stock;
         this.precio = precio;
         this.categoriaId = categoriaId;
+        this.nombreCategoria = nombreCategoria;
     }
 
     public Long getProductoId() {

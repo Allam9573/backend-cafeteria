@@ -16,5 +16,6 @@ public interface CategoriaService {
     public CategoriaResponse editarCategoria(Long id, CategoriaRequest request);
 
     public boolean eliminarCategoria(Long id);
-    
+
+
 }

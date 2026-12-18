@@ -11,10 +11,14 @@ public interface ProductoService {
 
     List<ProductoResponse> listarProductos();
 
-    boolean eliminarProducto(Long id);
-
     ProductoResponse actualizarProducto(Long id, ProductoRequest request);
 
+    boolean eliminarProducto(Long id);
+
+    boolean restaurarProducto(Long id);
+
     ProductoResponse buscarProducto(Long id);
+
+    public List<ProductoResponse> listarProductosPorCategoria(Long id);
 
 }

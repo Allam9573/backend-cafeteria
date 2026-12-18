@@ -1,5 +1,7 @@
 package com.coffee.backend.dto;
 
+import java.util.List;
+
 public class CategoriaResponse {
 
     private Long categoriaId;

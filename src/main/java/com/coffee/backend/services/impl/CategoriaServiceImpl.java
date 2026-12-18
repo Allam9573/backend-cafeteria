@@ -7,17 +7,21 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.coffee.backend.dto.CategoriaRequest;
 import com.coffee.backend.dto.CategoriaResponse;
+import com.coffee.backend.dto.ProductoResponse;
 import com.coffee.backend.models.Categoria;
 import com.coffee.backend.repository.CategoriaRepository;
+import com.coffee.backend.repository.ProductoRepository;
 import com.coffee.backend.services.CategoriaService;
 
 @Service
 public class CategoriaServiceImpl implements CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
+    private final ProductoRepository productoRepository;
 
-    public CategoriaServiceImpl(CategoriaRepository categoriaRepository) {
+    public CategoriaServiceImpl(CategoriaRepository categoriaRepository, ProductoRepository productoRepository) {
         this.categoriaRepository = categoriaRepository;
+        this.productoRepository = productoRepository;
     }
 
     @Override
@@ -64,6 +68,7 @@ public class CategoriaServiceImpl implements CategoriaService {
         }
         return false;
     }
+
 
     private CategoriaResponse convertToResponse(Categoria categoria) {
         return new CategoriaResponse(categoria.getCategoriaId(), categoria.getNombre());

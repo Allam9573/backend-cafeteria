@@ -33,6 +33,7 @@ public class ProductoServiceImpl implements ProductoService {
             producto.setPrecio(request.getPrecio());
             producto.setStock(request.getStock());
             producto.setCategoria(categoria);
+            producto.setActivo(true);
             Producto productoSaved = this.productoRepository.save(producto);
             return convertResponse(productoSaved);
         } else {
@@ -76,9 +77,20 @@ public class ProductoServiceImpl implements ProductoService {
     }
 
     @Override
+    public boolean restaurarProducto(Long id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'restaurarProducto'");
+    }
+
+    @Override
     public ProductoResponse buscarProducto(Long id) {
         return this.productoRepository.findById(id).map(this::convertResponse).orElse(null);
 
+    }
+
+    @Override
+    public List<ProductoResponse> listarProductosPorCategoria(Long id) {
+        return this.productoRepository.findByCategoriaCategoriaId(id).stream().map(this::convertResponse).toList();
     }
 
     private ProductoResponse convertResponse(Producto producto) {
@@ -91,4 +103,5 @@ public class ProductoServiceImpl implements ProductoService {
                 producto.getCategoria().getCategoriaId(),
                 producto.getCategoria().getNombre());
     }
+
 }
