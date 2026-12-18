@@ -1,15 +1,19 @@
-# Getting Started
+# API REST Cafeteria
+#### Esta es una API REST para una cafeteria, desarrollada en Spring Boot, usando Hibernate, JPA, y conexion a una base de datos MySQL. En la cual se pueden crear y administrar productos, categorias.
+### Arquitectura de aplicacion
+La aplicacion sigue una arquitectura de responsabilidades desacopladas:
 
-### Reference Documentation
-For further reference, please consider the following sections:
-
-* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
-* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.2.0/maven-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/4.2.0/maven-plugin/build-image.html)
-* [Spring Boot DevTools](https://docs.spring.io/spring-boot/4.2.0/reference/using/devtools.html)
-* [Spring Web](https://docs.spring.io/spring-boot/4.2.0/reference/web/servlet.html)
-* [Spring Data JPA](https://docs.spring.io/spring-boot/4.2.0/reference/data/sql.html#data.sql.jpa-and-spring-data)
-
+* ### Modelos:
+    -   Seran las clases o entidades que representaran las tablas de la base de datos.
+* ### DTO's:
+    -   Se usan DTO's para no exponer la arquitectura ni el modelo de la base de datos. Por cada entidad de usa un DTO Request para crear un recurso y otro DTO Response para enviar una respuesta al cliente, todo esto sin exponer los campos en la base de datos.
+* ### Repositorios:
+    -   Estos representaran nuestra capa de acceso a la base de datos, los cuales nos permiten crear un recurso, obtener el listado de los registros, entre otras operaciones.
+* ### Servicios:
+    -   Sera la capa que manejara nuestra logica de negocio, como crear una nueva categoria o producto.
+* ### Controladores Rest:
+    -   Seran los que interceptaran las peticiones HTTP de los clientes que lo requieran.
+    
 ### Guides
 The following guides illustrate how to use some features concretely:
 
